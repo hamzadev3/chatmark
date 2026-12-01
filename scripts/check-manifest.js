@@ -1,0 +1,10 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const dir = path.resolve(__dirname, '../extension');
+const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+assert.equal(m.manifest_version, 3);
+assert.deepEqual(m.permissions, ['storage']);
+assert.deepEqual(m.content_scripts[0].matches, ['https://chatgpt.com/*', 'https://chat.openai.com/*']);
+for (const f of [...Object.values(m.icons), ...m.content_scripts[0].js, m.action.default_popup, m.action.default_icon, 'popup.css']) assert(fs.existsSync(path.join(dir, f)), `Missing ${f}`);
+console.log('Manifest and referenced assets verified.');
