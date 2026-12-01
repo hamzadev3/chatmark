@@ -104,5 +104,6 @@
   // SPA navigation does not reload content scripts. Refresh rail positions as messages grow.
   setInterval(()=>{if(location.pathname!==lastPath)route();else if(ready&&data.marks.length&&!editor){const first=A.messages(document)[0];if(first){const sc=A.scrollerFor(first,document);const sig=`${sc.scrollHeight}:${sc.clientHeight}:${innerWidth}:${key}`;if(sig!==railSignature){railSignature=sig;renderRailOnly();}}}},900);
   function renderRailOnly(){const buttons=[...$('.rail').children];const occupied=[];data.marks.forEach((m,i)=>{const t=A.resolve(document,m.anchor,{strictId:true});if(!buttons[i])return;buttons[i].hidden=!t?.element;if(!t?.element)return;let p=A.clamp(t.top/Math.max(1,t.scroller.scrollHeight-t.scroller.clientHeight)*100,1,99);while(occupied.some(x=>Math.abs(x-p)<2)&&p<98)p+=2;occupied.push(p);buttons[i].style.top=`${Math.min(99,p)}%`;});}
+  chrome.runtime.onMessage.addListener((message, sender, reply)=>{if(message?.type==='chatmark:open'){setOpen(true);reply({ok:true});}});
   theme();fit();route();
 })();

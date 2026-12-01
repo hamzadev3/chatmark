@@ -1,10 +1,33 @@
 {
   "manifest_version": 3,
-  "name": "ChatMark – Conversation Bookmarks",
-  "version": "1.0.0",
+  "name": "ChatMark \u2013 Conversation Bookmarks",
+  "version": "1.0.1",
   "description": "Save your reading position and jump between important sections in ChatGPT conversations.",
-  "permissions": ["storage"],
-  "content_scripts": [{"matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"], "js": ["anchors.js", "content.js"], "run_at": "document_idle"}],
-  "icons": {"16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png"},
-  "action": {"default_title": "ChatMark — open a ChatGPT conversation", "default_popup": "popup.html", "default_icon": "icons/32.png"}
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "anchors.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "ChatMark \u2014 open a ChatGPT conversation",
+    "default_popup": "popup.html",
+    "default_icon": "icons/32.png"
+  }
 }

@@ -11,16 +11,26 @@
     const match = String(path).match(/\/(?:c|share)\/([\w-]+)(?:\/|$)/);
     return match ? `${String(path).includes('/share/') ? 'share' : 'c'}:${match[1]}` : null;
   };
-  const selector = '[data-message-id], [data-message-author-role]';
+  const selector = '[data-message-id], [data-message-author-role], [data-testid^="conversation-turn-"], [data-turn-id], article[data-turn]';
+  const blockSelector = 'p, h1, h2, h3, h4, h5, h6, pre, li, blockquote, table';
   function messages(doc) {
-    const main = doc.querySelector('main') || doc;
-    const found = [...main.querySelectorAll(selector)];
-    return found.filter(el => !el.parentElement?.closest(selector) || !main.contains(el.parentElement.closest(selector)));
+    // Prefer actual message elements, independent of the page's main wrapper.
+    const visible = el => el.getBoundingClientRect().height > 0 && textOf(el) && !el.closest('aside, nav, form, [contenteditable="true"], [role="dialog"], #chatmark-root');
+    const actual = [...doc.querySelectorAll('[data-message-id], [data-message-author-role]')].filter(visible);
+    const turns = [...doc.querySelectorAll(selector)].filter(visible);
+    const found = actual.length ? actual : turns;
+    if (found.length) return found.filter(el => !found.some(parent => parent !== el && parent.contains(el)));
+    // When the host changes its message markup, anchor to readable blocks in
+    // the conversation region rather than silently failing or guessing by pixel.
+    const region = doc.querySelector('main, [role="main"]');
+    if (!region) return [];
+    const candidates = [...region.querySelectorAll(`${blockSelector}, .markdown, .whitespace-pre-wrap`)].filter(visible);
+    return candidates.filter(el => !candidates.some(other => other !== el && (el.matches('pre,table,blockquote,li') ? false : el.contains(other))) && !el.parentElement?.closest('pre,table,blockquote,li'));
   }
-  const messageId = el => el?.getAttribute('data-message-id') || el?.querySelector('[data-message-id]')?.getAttribute('data-message-id') || null;
+  const messageId = el => el?.getAttribute('data-message-id') || el?.querySelector('[data-message-id]')?.getAttribute('data-message-id') || el?.getAttribute('data-turn-id') || (el?.getAttribute('data-testid')?.startsWith('conversation-turn-') ? el.getAttribute('data-testid') : null);
   const textOf = el => normalize(el?.innerText ?? el?.textContent);
   function scrollerFor(el, doc) {
-    for (let node = el?.parentElement; node && node !== doc.body; node = node.parentElement) {
+    for (let node = el; node && node !== doc.body; node = node.parentElement) {
       if (/(auto|scroll|overlay)/.test(doc.defaultView.getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight + 2) return node;
     }
     return doc.scrollingElement || doc.documentElement;
