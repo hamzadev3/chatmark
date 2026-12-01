@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ChatMark \u2013 Conversation Bookmarks",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Save your reading position and jump between important sections in ChatGPT conversations.",
   "permissions": [
     "storage"

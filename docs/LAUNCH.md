@@ -64,3 +64,14 @@ Interview preparation: explain why scroll coordinates alone are fragile; how mat
 Local use and GitHub publishing are free and do not require the store. For public store installation, register at https://chrome.google.com/webstore/devconsole/ (Google requires a one-time developer registration fee). Verify your account and follow current dashboard requirements. Choose Add new item and upload the extension-only ZIP (manifest.json at root), not the full source archive. Add listing name, description, icon, real screenshots and required privacy/support details. Use the public GitHub URL of PRIVACY.md for the policy; provide a contact address if required. Explain storage and the two ChatGPT content-script matches as necessary for bookmarks. Review the current data-use questionnaire against the actual code and submit for review. Approval is not guaranteed. Check name/trademark availability before public listing. Official guide: https://developer.chrome.com/docs/webstore/publish/.
 
 After approval, add the store listing URL to README and test installation through the store. For each new release increment manifest and package versions, run checks, regenerate ZIP and update GitHub/store as appropriate.
+
+
+## v1.0.2 regression checklist
+
+Update an existing unpacked installation by replacing the contents of its original extension folder, then click Reload in chrome://extensions and refresh ChatGPT. Do not remove the extension if you want to retain local data. Create fresh bookmarks to exercise the new anchor format.
+
+- [ ] Create bookmarks near the beginning, middle and end of a long chat.
+- [ ] From the first message, jump to the last bookmark, then back to the first. Repeat several times. Verify the actual bookmarked paragraph, not just the scroll location.
+- [ ] Switch chats and return; jump to an initially unloaded bookmark.
+- [ ] Resize the window and repeat; cancel a search by scrolling manually.
+- [ ] If a target is unavailable, verify that a failure is shown rather than a wrong-section success.
